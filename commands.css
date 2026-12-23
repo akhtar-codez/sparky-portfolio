@@ -1,0 +1,47 @@
+#commands{border:1px solid var(--line);width:42px;height:42px}
+#commands:hover{border-color:var(--blue);color:var(--blue)}
+#palette{width:min(92vw,570px);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:19px}
+#palette[open]{display:flex;flex-direction:column;max-height:80dvh}
+.command-bar,.command-help,#command-list [role=option]{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.command-bar{border-bottom:1px solid var(--line);padding:12px 15px 12px 20px;color:var(--grey)}
+#command-query{border:none;outline:none;color:var(--ink);padding:10px 0}
+.command-bar:focus-within{border-color:var(--blue)}
+#command-list{overflow-y:auto;overscroll-behavior:contain;padding:8px;scroll-padding:8px;max-height: min(48dvh,390px)}
+#command-list [role=option]{cursor:pointer;padding:13px 14px;border-radius:10px;letter-spacing:-.015em}
+#command-list [role=option]:hover{background:var(--line)}
+#command-list [aria-selected=true]{background:color-mix(in srgb,var(--blue) 13%,var(--paper));color:var(--blue);font-weight:700}
+#command-list small{white-space:nowrap;font-size:.83rem;font-weight:400}
+#no-results{margin:12px 24px 28px;font-size:1rem}
+.command-help{padding:15px 21px;font-size:.84rem;color:var(--grey);border-top:1px solid var(--line)}
+@media(max-width:1140px) and (min-width:821px){
+  nav{position:static;transform:none;gap:1.6vw}
+  .header-tools{gap:6px}
+}
+@media(max-width:900px) and (min-width:821px),(max-width:395px){
+  .resume span{display:none}
+  .resume svg{display:block}
+  .resume{width:39px;padding:0}
+}
+@media(max-width:820px){
+  #commands{height:39px;width:39px}
+  .header-tools{gap:5px}
+}
+@media(max-width:520px),(pointer:coarse){
+  .command-help{display:none}
+  .command-bar{padding:9px 10px;gap:8px}
+  #command-list [role=option]{padding:12px 9px}
+}
+@media(min-width:821px){
+  .bar nav{position:static;transform:none;gap:clamp(12px,1.55vw,24px)}
+}
+@media(max-width:980px) and (min-width:821px),(max-width:495px){
+  .bar .resume span{display:none}
+  .bar .resume svg{display:block}
+  .bar .resume{width:39px;padding:0}
+}
+@media(max-width:820px){#accent-open{width:39px;height:39px}}
+@media(max-width:380px){
+  .bar .header-tools{gap:3px}
+  .bar .header-tools :is(#commands,#theme-toggle,#accent-open,.resume,.menu){width:34px;height:36px}
+  .bar .brand img{margin-right:3px}
+}

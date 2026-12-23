@@ -1,0 +1,14 @@
+ <div class="deck-controls" role="group" aria-label="Record player">
+ <audio id="soundtrack" preload="metadata" src="/night-shift.mp3"></audio>
+ <div class="now" aria-live="polite"><strong id="record-name">Night Shift</strong><small id="credit">Original instrumental</small></div><div class="transport"><button id="shuffle" title="Shuffle" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2c6 0 8 14 14 14h2m-4-4 4 4-4 4M3 19h2q3 0 5-4m4-7q2-3 5-3h2m-4-4 4 4-4 4"/></svg></button><button id="previous" title="Previous track" aria-label="Previous track" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M20 5 8 12l12 7Z"/></svg></button>
+ <button type="button" id="try-it" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M6 3L21 12L6 21Z"/><path class="hold" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+ 
+ <button id="next" title="Next track" aria-label="Next track" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v16M4 5l12 7-12 7Z"/></svg></button><button id="repeat" aria-label="Repeat track" aria-pressed="false" title="Repeat track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 2l4 4-4 4M20 6H8Q3 6 3 12m5 10-4-4 4-4M4 18h12q5 0 5-6"/></svg></button>
+ </div>
+ <div class="seekrow"><time id="elapsed">0:00</time><input type="range" id="seek" value="0" min="0" max="1" step="0.1" aria-label="Seek through track" disabled><time id="total">—</time></div>
+ <div class="extras"><button id="rpm" aria-label="Change turntable speed">33 RPM</button>
+ <button id="local">Add files</button><input type="file" multiple accept="audio/*" hidden id="pick">
+ <button id="restore" hidden>Clear files</button>
+ <label>Volume<input id="volume" type="range" min="0" max="1" step="0.01" value="0.8"></label></div>
+ <p id="audio-note" role="status">Choose audio to play a file privately from your device.</p>
+ </div>

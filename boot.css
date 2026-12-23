@@ -1,0 +1,39 @@
+#boot[open] {
+  position:fixed; inset:0; margin:0; padding:0; width:100%; height:100%;
+  border-radius:0; box-shadow:none; max-width:none; max-height:none; border:0;
+  color:var(--ink); background:radial-gradient(ellipse at 50% 43%,color-mix(in srgb,var(--blue) 14%,transparent),transparent 54%),var(--paper);
+  display:grid; place-items:center; overflow:hidden;
+}
+#boot::before {
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(var(--blue) 1px,transparent 1px) center/22px 22px;
+  opacity:.14;mask-image:radial-gradient(ellipse,black,transparent 72%);
+}
+#boot::backdrop {background:transparent;backdrop-filter:none}
+html:has(#boot[open]) {overflow:hidden}
+#skip-intro {position:absolute;z-index:1;top:4%;right:5%;border:1px solid var(--line);border-radius:40px;background:var(--paper);padding:11px 19px;font-size:14px}
+#knock {position:relative;display:grid;justify-items:center;gap:20px;touch-action:manipulation;user-select:none;border-radius:22px}
+#knock svg {width:min(78vw,45vh,350px);height:auto;overflow:visible;color:var(--blue);stroke:none;transform-origin:50% 40%}
+#knock .case {transform-origin:160px 208px;animation:doze 3s ease-in-out infinite}
+#knock .sleep {animation:drift 2.5s ease-in-out infinite}
+#knock .shut,#boot[data-step="0"] .open-eye,#boot[data-step="1"] .open-eye.right {display:none}
+#boot[data-step="0"] .shut,#boot[data-step="1"] .shut.right {display:inline}
+#boot:not([data-step="0"]) .sleep,#boot:not([data-step="3"]) .grin,#boot[data-step="3"] .yawn {display:none}
+#boot:not([data-step="0"]) .case {animation:none}
+#boot .led {fill:#faac46}
+#boot[data-step="3"] .led {fill:#059c78}
+#wake-status {display:grid;gap:7px}
+#wake-status strong {font:bold clamp(26px,5vw,38px)/1.15 DM,sans-serif;letter-spacing:-.05em}
+#wake-status span {color:var(--grey);font-size:clamp(14px,3.6vw,17px)}
+#knock .steps {display:flex;gap:8px}
+#knock i {width:33px;height:6px;background:color-mix(in srgb,var(--blue) 18%,var(--paper));border-radius:8px;transition:background .25s}
+#knock i.lit {background:var(--blue);box-shadow:0 0 12px color-mix(in srgb,var(--blue) 45%,transparent)}
+@keyframes doze {50%{transform:rotate(-3deg) scaleY(.97)}}
+@keyframes drift {50%{transform:translate(4px,-10px);opacity:.45}}
+@media(max-height:500px){#knock {gap:9px}#knock svg{width:40vh}#skip-intro{right:2%;top:2%}}
+#knock:focus-visible {outline:none}
+#knock:focus-visible #wake-status {outline:2px solid var(--blue);outline-offset:8px;border-radius:8px}
+#boot[data-step="3"] #wake-status {outline:none}
+#knock {max-width:94vw}
+#knock svg {max-width:100%}
+#knock .wake-eyes {transition:transform .1s ease-out}

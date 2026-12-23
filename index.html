@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fcfcfb">
+<script src="theme.js"></script>
+<title>Akhtar Hussain Shah · Software Developer</title>
+<meta name="description" content="Explore Akhtar Hussain Shah’s Java and Python work in backend development, distributed storage and applied AI. Ask Sparky about his projects and research.">
+<link rel="icon" href="mark.svg">
+<link rel="preload" as="font" type="font/woff" href="fonts/DMSans_700Bold.woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+<link rel="stylesheet" href="playground.css">
+<link rel="stylesheet" href="theme.css">
+<script defer src="playground.js"></script>
+<script defer src="particles.js"></script>
+<script defer src="sparky.js"></script>
+<script defer src="secrets.js"></script>
+<script defer src="commands.js"></script>
+<link rel="stylesheet" href="commands.css">
+<script defer src="reveal.js"></script>
+<link id="boot-style" rel="stylesheet" href="boot.css">
+</head>
+<body id="home">
+<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="sunny" cx=".49" cy=".42" r=".7">
+    <stop stop-color="#fff991"/><stop offset=".61" stop-color="#ffe853"/><stop offset=".89" stop-color="#ffc32e"/><stop offset="1" stop-color="#dc7914"/>
+  </radialGradient>
+  <linearGradient id="iris" x2=".12" y2="1">
+    <stop stop-color="#100f19"/><stop offset=".62" stop-color="#262137"/><stop offset="1" stop-color="#73502e"/>
+  </linearGradient>
+  <linearGradient id="glint" x2=".35" y2="1"><stop stop-color="white" stop-opacity=".85"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+  <g id="bright-eye" stroke="none">
+    <circle r="69" cy="4" fill="#edab22" opacity=".45"/>
+    <circle r="68" fill="#fff"/>
+    <g class="pupil">
+      <circle r="53" fill="url(#iris)"/>
+      <path fill="white" d="M-15-44Q-12-23 6-18Q-11-13-15 7Q-19-12-36-18Q-19-23-15-44M18-14Q20-3 31 1Q20 4 18 17Q15 4 5 1Q15-3 18-14"/>
+      <circle cx="14" cy="-28" r="7" fill="white"/>
+      <path d="M-27 32Q-4 46 21 35" fill="none" stroke="#ffd096" stroke-width="5" opacity=".55"/>
+    </g>
+  </g>
+  <path id="heart-eye" fill="#eb315b" stroke="#b92349" stroke-width="5" d="M0 57C-15 46-66 17-66-19C-66-60-20-69 0-37C20-69 66-60 66-19C66 17 15 46 0 57Z"/>
+  <path id="closed-eye" d="M-45 0Q0 33 45 0" stroke="#37202a" fill="none" stroke-width="15"/>
+  <g id="beaming" stroke="none">
+    <path d="M-55 0Q0 16 55 0C44 89-44 89-55 0" fill="#44202a"/>
+    <path d="M-32 43Q0 21 32 43Q0 75-32 43" fill="#ff7994"/>
+  </g>
+</defs>
+</svg>
+
+<dialog id="boot" aria-label="Wake up Sparky" data-step="0">
+  <button type="button" id="skip-intro">Skip intro →</button>
+  <button type="button" id="knock" autofocus aria-label="Tap Sparky to wake him up" aria-describedby="wake-status">
+    <svg viewBox="0 0 320 256" aria-hidden="true">
+      <defs>
+        <linearGradient id="shell" x2=".25" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cbd6f7"/></linearGradient>
+      </defs>
+      <ellipse cx="160" cy="242" rx="122" ry="9" fill="#112f92" opacity=".14"/>
+      <g class="case">
+        <rect x="58" y="32" width="204" height="177" rx="27" fill="#5363a0"/>
+        <rect x="58" y="25" width="204" height="176" rx="26" fill="url(#shell)" stroke="#8997c9" stroke-width="2"/>
+        <rect x="71" y="39" width="178" height="126" rx="21" fill="#7b8abb"/>
+        <rect x="74" y="43" width="172" height="120" rx="19" fill="url(#sunny)"/>
+        <g class="expression" transform="translate(160 100) scale(.34)">
+          <g class="wake-eyes">
+            <use class="open-eye" href="#bright-eye" x="-98"/>
+            <use class="open-eye right" href="#bright-eye" x="98"/>
+            <use class="shut" href="#closed-eye" x="-98"/>
+            <use class="shut right" href="#closed-eye" x="98"/>
+          </g>
+          <use class="grin" href="#beaming" y="60"/>
+          <ellipse class="yawn" cy="75" rx="17" ry="20" fill="#432527"/>
+        </g>
+        <circle cx="87" cy="182" r="5" class="led"/>
+        <path d="M176 182h53" stroke="#465381" stroke-width="6"/>
+      </g>
+      <path fill="#2744c0" d="M51 214h218l18 21v8H33v-8z"/>
+      <path fill="#5077ff" d="M51 211h218l18 24H33z"/>
+      <path d="M57 218h206M50 226h67m86 0h67" stroke="#dce5ff" stroke-dasharray="9 6" stroke-linecap="butt" stroke-width="5"/>
+      <path d="M127 226h66" stroke="#fff" stroke-width="5"/>
+      <g class="sleep" fill="currentColor" font-family="DM" font-weight="700">
+        <text x="267" y="81" font-size="21">z</text><text x="279" y="59" font-size="28">z</text><text x="292" y="30" font-size="33">Z</text>
+      </g>
+    </svg>
+    <span id="wake-status" aria-live="polite" aria-atomic="true">
+      <strong>Sparky’s asleep.</strong>
+      <span>Tap me three times to wake me up</span>
+    </span>
+    <span class="steps" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+</dialog>
+<script src="boot.js"></script>
+<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clipPath id="computer-silhouette" clipPathUnits="objectBoundingBox">
+<path transform="scale(.00071327 .000891266)" clip-rule="evenodd" d="M237 634L282 137Q290 65 352 51L545 19Q589 12 662 16L986 31Q1055 35 1059 116L1081 551 1076 609
+C1183 632 1200 686 1120 727L1080 749Q1080 762 1150 779Q1290 798 1326 765Q1302 732 1171 757Q1153 760 1153 732Q1153 715 1240 698C1386 692 1418 805 1297 830
+Q1320 875 1248 884Q1205 889 1183 910L1178 929Q1201 948 1191 1001L1115 1088Q1092 1114 987 1086Q954 1080 963 1025Q980 977 1031 927Q1066 901 1143 918
+L1169 902Q1191 878 1246 873Q1297 868 1288 836C1183 840 1038 819 1038 758Q1034 721 1086 700Q1169 663 1071 641Q1061 663 1031 685L876 809Q846 835 758 820L303 772Q250 759 237 651Z
+M25 951L139 801 156 793 172 779 205 784 215 791 253 789 263 798 306 794 316 800 352 799 877 854Q937 855 920 957L835 1090Q823 1108 787 1102L53 1012Q24 1010 25 990Z"/>
+</clipPath>
+</defs>
+<symbol viewBox="0 0 24 24" id="file"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></symbol>
+<symbol viewBox="0 0 24 24" id="stars"><path d="M9.6 3.9C10.9 11 11.9 12 19 13.4c-7.1 1.3-8.1 2.3-9.4 9.4C8.3 15.7 7.3 14.7.2 13.4 7.3 12 8.3 11 9.6 3.9Z" fill="currentColor" stroke="none"/><path d="M19 1v7M15.5 4.5h7M20 17.5v4m-2-2h4"/></symbol>
+<symbol viewBox="0 0 24 24" id="gh"><path fill="currentColor" stroke="none" d="M12 .5C5.55.5.3 5.76.3 12.24c0 5.18 3.35 9.57 8 11.12.59.11.8-.25.8-.56v-2.2c-3.26.71-3.95-1.39-3.95-1.39-.53-1.35-1.3-1.72-1.3-1.72-1.06-.73.08-.71.08-.71 1.18.08 1.8 1.21 1.8 1.21 1.04 1.8 2.74 1.28 3.4.98.1-.76.4-1.28.74-1.57-2.6-.3-5.34-1.31-5.34-5.81 0-1.28.46-2.33 1.21-3.15-.12-.3-.52-1.5.12-3.12 0 0 .99-.32 3.22 1.2A11.3 11.3 0 0 1 12 6.13c1 0 2 .14 2.93.4 2.23-1.52 3.21-1.2 3.21-1.2.64 1.62.24 2.82.12 3.12.76.82 1.21 1.87 1.21 3.15 0 4.51-2.75 5.5-5.36 5.8.43.36.8 1.08.8 2.18v3.23c0 .31.21.68.8.56a11.74 11.74 0 0 0 8-11.12C23.71 5.76 18.46.5 12 .5Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="in"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.45 8.3h3.24v10.42H4.45ZM6.07 4.1a1.88 1.88 0 1 0 .01 3.76 1.88 1.88 0 0 0-.01-3.76Zm4 5.2h3.1v1.42h.04c.43-.82 1.49-1.68 3.07-1.68 3.29 0 3.9 2.16 3.9 4.98v5.7h-3.25v-5.05c0-1.21-.02-2.76-1.68-2.76-1.69 0-1.94 1.31-1.94 2.67v5.14h-3.24Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="mail"><rect width="21" height="16" x="1.5" y="4" rx="3"/><path d="m2 6 8.6 6.2q1.4 1 2.8 0L22 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="pin"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol viewBox="0 0 24 24" id="x"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="menu"><path d="M3 8h18M3 16h18"/></symbol>
+<symbol viewBox="0 0 24 24" id="plus"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol viewBox="0 0 24 24" id="copy"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol viewBox="0 0 24 24" id="pad"><path d="M8 5h8c4 0 5 5 6 12 0 3-3 3-5 1l-2-2H9l-2 2c-2 2-5 2-5-1C3 10 4 5 8 5Z"/><path d="M6 10.5h4m-2-2v4M15 11.5v.1m3-2.3v.1" stroke-width="2.2"/></symbol>
+<symbol viewBox="0 0 24 24" id="play"><path fill="currentColor" stroke="none" d="M5 4Q5 1 8 3L21 11Q22 12 21 13L8 21Q5 23 5 20Z"/></symbol>
+</svg>
+<a class="skip" href="#projects">Skip to projects</a>
+<header><div class="wrap bar">
+<a href="#home" class="brand"><img src="mark.svg" alt="" width="39" height="36">Akhtar<span>.</span></a>
+<nav id="links" aria-label="Main"><a href="#home" aria-current="location">Home</a><a href="#projects">Projects</a><a href="#playground"><svg aria-hidden="true"><use href="#pad"/></svg>Playground</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="header-tools">
+<button class="icon" id="commands" aria-label="Open command palette" aria-haspopup="dialog" title="Search portfolio (Ctrl + K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+<button class="icon" id="accent-open" aria-label="Choose accent colour" aria-haspopup="dialog" title="Choose accent colour">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20c2 0 2.6-1.8 1.5-3.2-1.4-1.9-.2-3.8 2-3.8H18c2.6 0 4-1.8 4-4.2C22 6 17.4 2 12 2Z"/><g fill="currentColor" stroke="none"><circle cx="6.7" cy="12" r="1.5"/><circle cx="10" cy="7.5" r="1.5"/><circle cx="16" cy="8" r="1.5"/></g></svg>
+</button>
+<button class="icon" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+<svg viewBox="0 0 24 24" class="moon" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1a9 9 0 1 0 9.9 9.9Z"/></svg>
+<svg viewBox="0 0 24 24" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg>
+</button>
+<a class="btn dark resume" aria-label="Download resume" href="Akhtar-Hussain-Shah-Resume.pdf" download><svg><use href="#file"/></svg><span>Resume</span></a>
+<button class="menu icon" aria-controls="links" aria-expanded="false" aria-label="Toggle navigation"><svg><use href="#menu"/></svg></button>
+</div>
+</div></header>
+<main>
+<section class="hero wrap" aria-labelledby="intro">
+<div class="intro">
+<div class="status"><i></i>Open to opportunities</div>
+<h1 id="intro">Hi, I’m <span>Akhtar.</span></h1>
+<h2>Backend Developer &amp; AI Engineer</h2>
+<p>I’m a final-year computer science student building distributed systems, APIs, and AI tools with Java and Python.</p>
+<div class="actions">
+<button class="btn blue" data-ask><svg><use href="#stars"/></svg>Ask my AI<kbd>Ctrl Shift K</kbd></button>
+<a class="btn outline" href="#projects">View projects</a>
+</div>
+<div class="socials">
+<a aria-label="GitHub" href="https://github.com/akhtar-codez" target="_blank" rel="noopener"><svg><use href="#gh"/></svg></a>
+<a aria-label="LinkedIn" href="https://www.linkedin.com/in/akhtar-hussainshah-820935214/" target="_blank" rel="noopener"><svg><use href="#in"/></svg></a>
+<a aria-label="Email Akhtar" href="mailto:akhtarshah8011@gmail.com"><svg><use href="#mail"/></svg></a>
+<span><svg><use href="#pin"/></svg>Assam, India</span>
+</div>
+</div>
+<div class="art">
+<button class="computer" data-ask aria-label="Chat with Sparky, my portfolio assistant">
+<img src="sparky.webp" width="1402" height="1122" alt="Expressive retro computer with a blue keyboard and coiled cable" fetchpriority="high">
+<canvas id="custom-face" width="240" height="240" hidden aria-hidden="true"></canvas>
+<svg class="mood-screen" viewBox="0 0 1402 1122" aria-hidden="true" data-mood="cute">
+  <path fill="url(#sunny)" d="M364 210Q374 151 444 149Q588 135 733 158Q797 167 800 221L780 461Q777 531 709 532Q544 536 404 509Q348 499 352 437Q350 313 364 210Z"/>
+  <g transform="translate(575 336) rotate(2.7)">
+    <g class="blush" fill="#ff8882" opacity=".66">
+      <ellipse cx="-145" cy="68" rx="37" ry="17"/><ellipse cx="145" cy="68" rx="37" ry="17"/>
+    </g>
+    <g stroke="#42262a" stroke-width="16" fill="none">
+      <path class="brow left" d="M-153-91Q-98-95-50-94"/>
+      <path class="brow right" d="M50-94Q98-95 153-91"/>
+    </g>
+    <g class="sparky-eyes">
+      <g transform="translate(-97 0)"><use class="open-eye" href="#bright-eye"/><use class="heart" href="#heart-eye"/><use class="shut" href="#closed-eye"/></g>
+      <g transform="translate(97 0)"><use class="open-eye right" href="#bright-eye"/><use class="heart" href="#heart-eye"/><use class="shut right" href="#closed-eye"/></g>
+    </g>
+    <g transform="translate(0 68)">
+      <ellipse class="pout" cy="7" rx="17" ry="20" fill="#3d2425"/>
+      <use class="laugh" href="#beaming"/>
+      <path class="smirk" d="M-35 0Q0 43 35 0" stroke="#45212a" stroke-width="14"/>
+    </g>
+  </g>
+  <path d="M369 241Q366 161 457 154L577 151Q424 167 369 309Z" fill="url(#glint)"/>
+  <path d="M782 194Q796 215 783 304" stroke="white" stroke-width="8" opacity=".38"/>
+</svg>
+
+<span class="note">Click me!
+<svg viewBox="0 0 93 57"><path d="M78 2c8 35-28 39-32 24-4-17 26-6 7 13C43 48 24 54 4 46M17 38 3 46l9 9"/></svg></span>
+<svg class="rays" viewBox="0 0 52 52"><path d="m7 33 19 6M14 9l18 17M39 4l4 15"/></svg>
+</button>
+</div>
+</section>
+<section id="projects" class="block wrap">
+<div class="sectionHead"><h2>Selected projects<span>.</span></h2>
+<div class="filters" role="group" aria-label="Filter projects"><button aria-pressed="true">All</button><button aria-pressed="false">Backend</button><button aria-pressed="false">AI / ML</button></div></div>
+<div class="cards"></div>
+</section>
+<section class="block wrap" id="playground" aria-labelledby="play-title">
+<h2 id="play-title">Playground<span>.</span></h2>
+<article class="orbit">
+<img src="orbit.webp" width="1672" height="941" alt="" loading="lazy">
+<div>
+<div class="game-label"><i></i>3D survival shooter</div>
+<h3>Ash Orbit</h3>
+<p>Stranded on Kepler-9, you have one way home. Recover three ship parts, defeat the Warden and launch before your oxygen runs out.</p>
+<a class="btn" href="ash-orbit.html"><svg aria-hidden="true"><use href="#play"/></svg>Play Ash Orbit</a>
+<small>Keyboard &amp; mouse or touch · Best in landscape</small>
+</div>
+</article>
+<div class="toys">
+<article class="reflex" id="reflex-game">
+<h3>Reaction test</h3>
+<p>Tap as soon as the pad turns green. Can you beat 250&nbsp;ms?</p>
+<button id="reaction" type="button" data-state="idle">
+<svg viewBox="0 0 70 52" aria-hidden="true"><path d="M14 3h8v16h-8zm34 0h8v16h-8zM4 28h8v8H4zm8 8h8v8h-8zm8 8h30v8H20zm30-8h8v8h-8zm8-8h8v8h-8z"/></svg>
+<strong aria-live="polite">Start a round</strong><span>Click, tap or press Space</span></button>
+<div class="best"><span id="personal-best">No rounds yet</span><button type="button" id="reset-best" hidden>Reset best</button></div>
+</article>
+<article class="studio" id="pixel-editor">
+<h3>Pixel studio</h3>
+<p>Draw a new face for Sparky and put it on the computer at the top of the page.</p>
+<div class="studio-tools">
+<canvas id="drawing" width="480" height="480" tabindex="0" aria-label="Pixel editor, 12 by 12. Use arrow keys to move and Space to paint."></canvas>
+<div class="paint-tools">
+<div id="swatches" role="group" aria-label="Brush color"></div>
+<button type="button" id="undo" disabled>Undo</button>
+<button type="button" id="clear">Clear</button>
+<button type="button" id="original">Reset face</button>
+</div></div>
+<div class="studio-bottom"><button class="btn blue" id="apply">Show on Sparky</button><a class="btn outline" id="download" download="Sparky-pixel-art.png">Save PNG</a></div>
+<small id="paint-status" role="status">Your drawing stays on this device.</small>
+</article>
+</div>
+</section>
+<section class="block wrap info" id="about">
+<div><h2>About me<span>.</span></h2>
+<p>I’m Akhtar Hussain Shah, a computer science student from Nagaon, Assam. I’m finishing my B.Tech at Chandigarh Group of Colleges, Landran, in 2027.</p>
+<p>I like working on the part of a product that users rarely see. On Sentinel AI, that meant figuring out how to turn a camera detection into a record someone could find and review later.</p>
+<button class="textlink" data-ask="What skills does Akhtar have?"><svg><use href="#stars"/></svg>Ask Sparky about my skills</button>
+</div>
+<div class="research"><h3>Research &amp; patent applications</h3>
+<details><summary>Smart Study Desk<svg><use href="#plus"/></svg></summary><p>I co-invented a desk that uses eye tracking and facial cues to give students feedback on their concentration while studying.</p><small>Patent application 202611032589 · March 2026</small></details>
+<details><summary>Diabetic retinopathy screening<svg><use href="#plus"/></svg></summary><p>I’m a co-inventor on a proposal to help healthcare teams prioritize cases for diabetic retinopathy screening.</p><small>Patent application 202611084793 · July 2026</small></details>
+</div>
+</section>
+<section id="contact" class="block wrap">
+<h2>Let’s talk<span>.</span></h2><p>I’m looking for software development roles in backend engineering and applied AI.</p>
+<div class="email"><a href="mailto:akhtarshah8011@gmail.com">akhtarshah8011@gmail.com</a><button id="copyemail" class="icon" aria-label="Copy email address"><svg><use href="#copy"/></svg></button><small role="status"></small></div>
+</section>
+</main>
+<div id="secret-greeting" role="status" aria-atomic="true"></div>
+<footer class="wrap"><span>© 2026 Akhtar Hussain Shah</span><a href="#home">Back to top</a></footer>
+<dialog id="accents" aria-labelledby="accent-title">
+<div class="accent-head"><h2 id="accent-title">Accent colour</h2><button class="icon close" aria-label="Close accent colours"><svg><use href="#x"/></svg></button></div>
+<fieldset aria-label="Accent colour"><label data-colour="cobalt"><input type="radio" name="accent" value="cobalt"><span>Cobalt</span></label>
+<label data-colour="violet"><input type="radio" name="accent" value="violet"><span>Violet</span></label>
+<label data-colour="teal"><input type="radio" name="accent" value="teal"><span>Teal</span></label>
+<label data-colour="rose"><input type="radio" name="accent" value="rose"><span>Rose</span></label>
+<label data-colour="amber"><input type="radio" name="accent" value="amber"><span>Amber</span></label>
+</fieldset>
+<div class="accent-actions"><button id="accent-reset">Reset to cobalt</button><button class="btn blue" id="accent-done">Done</button></div>
+</dialog>
+<dialog id="project" aria-labelledby="project-title"><button class="icon close" aria-label="Close project"><svg><use href="#x"/></svg></button><div id="case"></div></dialog>
+<dialog id="assistant" aria-labelledby="chat-title">
+<div class="chatHeader"><svg class="avatar" viewBox="-210 -200 420 400" aria-hidden="true">
+<use href="#bright-eye" x="-92" y="-18"/><use href="#bright-eye" x="92" y="-18"/><use href="#beaming" y="55"/></svg><div><h2 id="chat-title">Sparky</h2><small>Akhtar’s AI assistant</small></div><button class="icon close" aria-label="Close chat"><svg><use href="#x"/></svg></button></div>
+<div class="history" role="log" aria-label="Conversation"><div class="answer">Hi, I’m Sparky! Ask me about Akhtar’s projects, skills, research, or how to reach him.</div></div>
+<div id="suggestions"></div>
+<form id="chat"><input aria-label="Question for Sparky" placeholder="Ask about Akhtar…" autocomplete="off" maxlength="400" required><button type="submit" class="btn blue">Send</button></form>
+<small class="privacy">Answers from this portfolio · Runs in your browser</small>
+</dialog>
+<dialog id="palette" aria-label="Command palette">
+<div class="command-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input id="command-query" autofocus type="text" role="combobox" aria-label="Search portfolio" aria-autocomplete="list" aria-expanded="true" aria-controls="command-list" placeholder="Search projects, pages or actions…" autocomplete="off" spellcheck="false">
+<button class="icon close" aria-label="Close command palette"><svg><use href="#x"/></svg></button></div>
+<div role="listbox" id="command-list" aria-label="Matching commands"></div>
+<p role="status" id="no-results" hidden>No matches. Try “Java”, “games” or “theme”.</p>
+<div class="command-help"><span>Up / Down to choose</span><span>Enter to select</span><span>Esc to close</span></div>
+</dialog>
+</body></html>
